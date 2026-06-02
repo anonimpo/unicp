@@ -1,0 +1,9 @@
+#!/bin//env markdown
+
+# UNICP (Unicp is not SCP)
+# !First project do not use for production
+
+
+The unicp project is a lightweight, simple C utility designed
+ to copy directory or files content to the system clipboard, 
+ working seamlessly across both local sessions or remote sessions via SSH.

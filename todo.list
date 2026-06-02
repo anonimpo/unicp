@@ -1,0 +1,25 @@
+#!/bin/markdown
+
+TODO List:
+
+- [ ] Add runtime capability query/detection for OSC 5522 (using DECRQM `CSI ? 5522 $ p` and reading DECRPM response) to check if the host terminal emulator supports rich clipboard copying/pasting.
+  - Currently known supported terminal emulators:
+    - Kitty
+    - Ghostty
+- [ ] Add error handling for file operations
+- [ ] Add progress bar for file copy operations
+- [ ] Add support for multiple files and directories
+- [ ] Add support for recursive copy operations
+- [ ] Add support for file permissions and ownership
+- [ ] Add support for file timestamps
+- [ ] Add support for file attributes
+- [ ] Add support for file metadata
+- [ ] Add support for file system information
+- [ ] Add support for file system operations
+- [x] Add generated test content and integrate with Makefile
+- [x] Create test
+- [x] implement separate make for separate image and text support
+- [ ] test other file format
+- [ ] implement other image protocol in the future (iTerm2= OSC 1337)
+- [ ] add support for file deduplication for multiple files
+- [ ] add large file limit
