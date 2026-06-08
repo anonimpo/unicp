@@ -33,6 +33,8 @@ For remote clipboard synchronization over SSH, capabilities depend on your termi
   - Tested formats include: PNG, JPEG, GIF, WebP, BMP, PDF, SVG, HTML, and JSON.
 - **Feature Gating (Text-Only Build)**:
   - Can be compiled with or without image clipboard capabilities (using `SUPPORT_IMAGE` preprocessor flag) to reduce footprint and restrict binary executions.
+- **Clean Escape Sequence Interaction**:
+  - Automatically consumes terminal emulator responses to OSC 5522 write sequences (using a non-blocking `poll`-based timeout), preventing escape codes from leaking back into the shell prompt/input buffer.
 
 ---
 

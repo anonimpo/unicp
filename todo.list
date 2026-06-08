@@ -19,6 +19,7 @@ TODO List:
 - [x] Add generated test content and integrate with Makefile
 - [x] Create test
 - [x] implement separate make for separate image and text support
+- [x] Consume OSC 5522 response from terminal emulator to avoid leaking escape sequences into shell stdin
 - [ ] test other file format
 - [ ] implement other image protocol in the future (iTerm2= OSC 1337)
 - [ ] add support for file deduplication for multiple files
