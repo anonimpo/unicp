@@ -8,6 +8,10 @@
 
 #if defined(_WIN32) || defined(_WIN64)
 #define strcasecmp _stricmp
+#else
+#include <unistd.h>
+#include <termios.h>
+#include <poll.h>
 #endif
 
 // Standard Base64 encoding table for SSH OSC 52 mode
@@ -162,6 +166,66 @@ bool get_local_clipboard_cmd(bool is_img, const char *mime,
 #endif
 }
 
+#ifndef _WIN32
+// Consume the OSC 5522 response from terminal to prevent it from leaking into shell stdin
+void consume_osc_reply(int timeout_ms) {
+  if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO)) {
+    return;
+  }
+
+  struct termios oldt, newt;
+  if (tcgetattr(STDIN_FILENO, &oldt) != 0) {
+    return;
+  }
+
+  newt = oldt;
+  newt.c_lflag &= ~(ICANON | ECHO);
+  newt.c_cc[VMIN] = 1;
+  newt.c_cc[VTIME] = 0;
+
+  if (tcsetattr(STDIN_FILENO, TCSANOW, &newt) != 0) {
+    return;
+  }
+
+  struct pollfd pfd;
+  pfd.fd = STDIN_FILENO;
+  pfd.events = POLLIN;
+
+  char buf[256];
+  int buf_idx = 0;
+
+  while (buf_idx < (int)sizeof(buf) - 1) {
+    int ret = poll(&pfd, 1, timeout_ms);
+    if (ret <= 0) {
+      break;
+    }
+
+    char c;
+    if (read(STDIN_FILENO, &c, 1) != 1) {
+      break;
+    }
+
+    buf[buf_idx++] = c;
+    buf[buf_idx] = '\0';
+
+    if (c == '\x07') {
+      break;
+    } else if (c == '\\' && buf_idx >= 2 && buf[buf_idx - 2] == '\x1b') {
+      break;
+    }
+
+    if (buf_idx >= 6) {
+      if (buf[0] != '\x1b' || buf[1] != ']' || buf[2] != '5' ||
+          buf[3] != '5' || buf[4] != '2' || buf[5] != '2') {
+        break;
+      }
+    }
+  }
+
+  tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
+}
+#endif
+
 // Send raw data to clipboard (handles both SSH and Local modes, and image
 // formats)
 int send_to_clipboard(const unsigned char *data, size_t len,
@@ -211,6 +275,9 @@ int send_to_clipboard(const unsigned char *data, size_t len,
       // 4. Termination
       printf("\033]5522;type=wdata\a");
       fflush(stdout);
+#ifndef _WIN32
+      consume_osc_reply(500);
+#endif
       return 0;
     } else {
       // --- SSH MODE: Standard OSC 52 for Text ---
