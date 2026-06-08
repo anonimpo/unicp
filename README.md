@@ -30,7 +30,7 @@ For remote clipboard synchronization over SSH, capabilities depend on your termi
 
 - **Robust MIME-Type Detection**:
   - Detects file types by checking their **magic bytes** (headers) and falling back to extensions.
-  - Tested formats include: PNG, JPEG, GIF, WebP, BMP, PDF, SVG, HTML, and JSON.
+  - Detected image formats currently include: PNG, JPEG, and GIF.
 - **Feature Gating (Text-Only Build)**:
   - Can be compiled with or without image clipboard capabilities (using `SUPPORT_IMAGE` preprocessor flag) to reduce footprint and restrict binary executions.
 - **Clean Escape Sequence Interaction**:
