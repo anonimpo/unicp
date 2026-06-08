@@ -930,7 +930,7 @@ int copy_absolute_path(const char *target) {
 }
 
 void print_version(void) {
-  printf("unicp version 1.0.0\n");
+  printf("unicp version 1.1.0-develop\n");
   printf("Features:\n");
   printf("  [+] text      (OSC 52 and local plain text clipboard)\n");
 #ifdef SUPPORT_IMAGE
@@ -962,8 +962,9 @@ void print_usage(const char *prog_name) {
 #endif
   fprintf(stderr, "  %s -p [target]    (Copy absolute path, defaults to '.')\n",
           prog_name);
-  fprintf(stderr, "  %s -h, --help     (Show help)\n", prog_name);
+  fprintf(stderr, "  %s -h, --help     (Show this text)\n", prog_name);
   fprintf(stderr, "  %s -v, --version  (Show version and features)\n", prog_name);
+  fprintf(stderr, "\n \033[33m!WARNING This is a Personal Project\033[0m\n");
 }
 
 #ifndef TEST
