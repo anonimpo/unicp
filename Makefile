@@ -6,9 +6,17 @@ TEST_TARGET = bin/unicp_test
 SRC = src/main.c
 OBJ = obj/main.o
 
-.PHONY: all clean test
+.PHONY: all clean test musl zig
 
 all: $(TARGET)
+
+musl: CC = musl-gcc
+musl: CFLAGS += -static
+musl: $(TARGET)
+
+zig: CC = zig cc
+zig: CFLAGS += -target x86_64-linux-musl -O2
+zig: $(TARGET)
 
 $(TARGET): $(OBJ)
 	@mkdir -p bin
